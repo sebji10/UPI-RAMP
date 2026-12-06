@@ -420,7 +420,7 @@ fun UpiicsaMapScreen(
                             modifier = Modifier.weight(1f),
                             singleLine = true,
                             placeholder = {
-                                Text("Buscar Rampa (Ej. R.01) o Edificio (Ej. Edificio de Gobierno)")
+                                Text("Buscar Rampa (Ej. R-01) o Edificio (Ej. Edificio de Gobierno)")
                             },
                             leadingIcon = {
                                 Icon(Icons.Default.Search, contentDescription = null)
