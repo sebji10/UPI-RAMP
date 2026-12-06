@@ -69,9 +69,7 @@ import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.JointType
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.RoundCap
 import com.google.maps.android.compose.Circle
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.GroundOverlay
@@ -100,7 +98,7 @@ private enum class RampFilterMode {
     STEEP_SLOPE
 }
 
-private val STEEP_SLOPE_CODES = setOf("R-14", "R-15", "R-16", "R.14", "R.15", "R.16")
+private val STEEP_SLOPE_CODES = setOf("R-14", "R-15", "R-16")
 
 private fun normalizeRampCode(code: String): String {
     return code.trim().uppercase().replace(".", "-")
@@ -209,7 +207,7 @@ fun UpiicsaMapScreen(
             RampFilterMode.MODERADO -> searchFiltered.filter { it.ramp.status == RampStatus.MODERADO.name }
             RampFilterMode.MALO -> searchFiltered.filter { it.ramp.status == RampStatus.MALO.name }
             RampFilterMode.STEEP_SLOPE -> searchFiltered.filter { item ->
-                normalizeRampCode(item.ramp.code) in setOf("R-14", "R-15", "R-16")
+                normalizeRampCode(item.ramp.code) in STEEP_SLOPE_CODES
             }
         }
     }
@@ -314,7 +312,7 @@ fun UpiicsaMapScreen(
                     }
                 }
             ) {
-                // 2. Plano de UPIICSA en exactamente la misma posición y ángulo
+                // 2. Plano de UPIICSA en capa base (zIndex = 0f)
                 activeOverlayDescriptor?.let { descriptor ->
                     GroundOverlay(
                         position = GroundOverlayPosition.create(
@@ -325,10 +323,11 @@ fun UpiicsaMapScreen(
                         image = descriptor,
                         bearing = UpiicsaMapGeometry.CAMPUS_BEARING,
                         transparency = 0.0f,
-                        zIndex = 1f
+                        zIndex = 0f
                     )
                 }
 
+                // 3. Líneas y nodos de rampas por encima del plano (zIndex >= 10f)
                 visibleRamps.forEach { item ->
                     val ramp = item.ramp
                     val isSelected = uiState.selectedRampId == ramp.id
@@ -349,56 +348,39 @@ fun UpiicsaMapScreen(
                         LatLng(ramp.startLat, ramp.startLng),
                         LatLng(ramp.endLat, ramp.endLng)
                     )
-                    val baseZ = if (isSelected) 10f else 4f
+                    val baseZ = if (isSelected) 20f else 10f
 
+                    // Halo de selección
                     if (isSelected) {
                         Polyline(
                             points = rampPoints,
                             color = strokeColor.copy(alpha = 0.35f),
-                            width = 44f,
-                            startCap = RoundCap(),
-                            endCap = RoundCap(),
-                            jointType = JointType.ROUND,
+                            width = 36f,
                             zIndex = baseZ
                         )
                     }
 
+                    // Contorno oscuro de contraste
                     Polyline(
                         points = rampPoints,
                         color = Color(0xFF0B1120),
-                        width = if (isSelected) 34f else 25f,
-                        startCap = RoundCap(),
-                        endCap = RoundCap(),
-                        jointType = JointType.ROUND,
+                        width = if (isSelected) 24f else 18f,
                         clickable = true,
-                        zIndex = baseZ + 0.1f,
+                        zIndex = baseZ + 1f,
                         onClick = { viewModel.onRampClicked(item) }
                     )
 
-                    Polyline(
-                        points = rampPoints,
-                        color = Color.White,
-                        width = if (isSelected) 27f else 19f,
-                        startCap = RoundCap(),
-                        endCap = RoundCap(),
-                        jointType = JointType.ROUND,
-                        clickable = true,
-                        zIndex = baseZ + 0.2f,
-                        onClick = { viewModel.onRampClicked(item) }
-                    )
-
+                    // Línea principal de color
                     Polyline(
                         points = rampPoints,
                         color = strokeColor,
-                        width = if (isSelected) 19f else 12f,
-                        startCap = RoundCap(),
-                        endCap = RoundCap(),
-                        jointType = JointType.ROUND,
+                        width = if (isSelected) 16f else 11f,
                         clickable = true,
-                        zIndex = baseZ + 0.3f,
+                        zIndex = baseZ + 2f,
                         onClick = { viewModel.onRampClicked(item) }
                     )
 
+                    // Nodos extremos
                     rampPoints.forEach { endpoint ->
                         Circle(
                             center = endpoint,
@@ -407,7 +389,7 @@ fun UpiicsaMapScreen(
                             strokeColor = strokeColor,
                             strokeWidth = if (isSelected) 6f else 4.5f,
                             clickable = true,
-                            zIndex = baseZ + 0.4f,
+                            zIndex = baseZ + 3f,
                             onClick = { viewModel.onRampClicked(item) }
                         )
                     }
@@ -521,7 +503,7 @@ fun UpiicsaMapScreen(
                         onClick = { activeFilterMode = RampFilterMode.ALL },
                         label = {
                             Text(
-                                text = "Todas (${visibleRamps.size})",
+                                text = "Todas (${uiState.ramps.size})",
                                 fontWeight = FontWeight.SemiBold
                             )
                         },
@@ -566,9 +548,9 @@ fun UpiicsaMapScreen(
                             label = {
                                 Text(
                                     text = when (activeFilterMode) {
-                                        RampFilterMode.BUENO -> "Estado: Bueno"
-                                        RampFilterMode.MODERADO -> "Estado: Moderado"
-                                        RampFilterMode.MALO -> "Estado: Malo"
+                                        RampFilterMode.BUENO -> "Estado: Bueno (${visibleRamps.size})"
+                                        RampFilterMode.MODERADO -> "Estado: Moderado (${visibleRamps.size})"
+                                        RampFilterMode.MALO -> "Estado: Malo (${visibleRamps.size})"
                                         else -> "Estado"
                                     },
                                     fontWeight = FontWeight.SemiBold

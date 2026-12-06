@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 @Database(
     entities = [RampEntity::class, RampCommentEntity::class],
-    version = 35,
+    version = 36,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -90,13 +90,13 @@ abstract class AppDatabase : RoomDatabase() {
             buildSeedRamp(
                 1, "Acceso Estacionamiento Noroeste", "Estacionamiento Noroeste", "Andador entre Jardineras",
                 0.108, 0.116, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa vertical de incorporación desde cajones del estacionamiento noroeste.",
+                "Acceso Estacionamiento Noroeste",
                 lengthMeters = 11.0
             ),
             buildSeedRamp(
                 2, "Acceso Estacionamiento Noroeste", "Estacionamiento Noroeste", "Extremo Derecho",
                 0.209, 0.119, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Conexión peatonal junto al cajón accesible hacia andador de aulas.",
+                "Acceso Estacionamiento Noroeste",
                 lengthMeters = 11.0
             ),
 
@@ -104,13 +104,13 @@ abstract class AppDatabase : RoomDatabase() {
             buildSeedRamp(
                 3, "Aulas Norte-Oeste Izquierda", "Laboratorios Ligeros", "(Izquierda)",
                 0.264, 0.131, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Acceso al módulo izquierdo de aulas norte-oeste.",
+                "Acceso Laboratorios Ligeros",
                 lengthMeters = 12.3
             ),
             buildSeedRamp(
                 4, "Aulas Norte-Oeste Derecha", "Laboratorio Ligeros", "(Derecha)",
                 0.321, 0.131, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Acceso al módulo derecho del bloque norte-oeste.",
+                "Acceso Laboratorios Ligeros",
                 lengthMeters = 12.3
             ),
 
@@ -118,91 +118,91 @@ abstract class AppDatabase : RoomDatabase() {
             buildSeedRamp(
                 5, "Acceso Estacionamiento Noroeste", "Edificio Ciencias Sociales", "Costado Derecho",
                 0.415, 0.135, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa junto al estacionamiento central de Calle Canela."
+                "Acceso Edificio Ciencias Sociales"
             ),
             buildSeedRamp(
                 6, "Aulas Norte-Oeste Izquierda", "Edificio Ciencias Sociales", "(Izquierda)",
                 0.478, 0.145, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Conexión hacia el pasillo principal norte."
+                "Acceso Edificio Ciencias Sociales"
             ),
             buildSeedRamp(
                 7, "Aulas Norte-Oeste Derecha", "Edificio Ciencias Sociales", "(Derecha)",
                 0.556, 0.145, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa de acceso al ala oriente del edificio."
+                "Acceso Edificio Ciencias Sociales"
             ),
 
             // 08 - 09: Estacionamiento Noreste (Calle Canela)
             buildSeedRamp(
                 8, "Acceso Estacionamiento Noreste", "Estacionamiento Noreste", "(Izquierdo)",
                 0.611, 0.112, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Esquina suroeste del estacionamiento.",
+                "Acceso Estacionamiento Noreste",
                 lengthMeters = 9.5
             ),
             buildSeedRamp(
                 9, "Acceso Estacionamiento Noreste", "Estacionamiento Noreste", "(Derecha)",
                 0.758, 0.121, RampOrientation.VERTICAL, RampStatus.MODERADO,
-                "Rampa junto a cajones accesibles del estacionamiento noreste; presenta desgaste moderado.",
+                "Acceso Estacionamiento Noreste",
                 lengthMeters = 8.8
             ),
 
             buildSeedRamp(
                 10, "Acceso Zona Deportiva", "Gimnasio", "(Derecha)",
                 0.905, 0.174, RampOrientation.VERTICAL, RampStatus.MODERADO,
-                "Paso hacia el campo y canchas deportivas; presenta desgaste moderado.",
+                "Acceso Gimnasio",
                 lengthMeters = 7.0
             ),
             buildSeedRamp(
                 11, "Acceso Gimnasio", "Gimnasio", "(Izquierda)",
                 0.909, 0.098, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Rampa lateral izquierda hacia Gimnasio",
+                "Acceso Gimnasio",
                 lengthMeters = 6.5
             ),
             buildSeedRamp(
                 12, "Acceso Gimnasio", "Gimnasio", "(Derecha)",
                 0.909, 0.056, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Rampa lateral derecha hacia Gimnasio",
+                "Acceso Gimnasio",
                 lengthMeters = 6.5
             ),
             buildSeedRamp(
                 13, "Acceso Estacionamiento Noreste", "Gimnasio", "(Derecha)",
                 0.928, 0.038, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Rampa en el extremo norte dentro de esquina Canela y Añil."
+                "Acceso Gimnasio"
             ),
 
             // 14 - 16: Explanada Central y Edificios Centrales
             buildSeedRamp(
                 14, "Acceso Biblioteca/Aulas", "Edificio Actividades Culturales", "(Derecha)",
                 0.662, 0.208, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa hacia el andador norte.",
+                "Acceso Edificio Actividades Culturales",
                 lengthMeters = 9.5
             ),
             buildSeedRamp(
                 15, "Acceso Cafetería/Aulas", "Edificio Actividades Culturales", "(Izquierda)",
                 0.573, 0.308, RampOrientation.HORIZONTAL, RampStatus.MODERADO,
-                "Acceso principal desde la Explanada Central; presenta desgaste moderado."
+                "Acceso Edificio Actividades Culturales"
             ),
             buildSeedRamp(
                 16, "Explanada Poniente", "Edificio Gobierno", "(Izquierda)",
                 0.495, 0.382, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Cruce principal hacia la glorieta de la Explanada."
+                "Acceso Edificio Gobierno"
             ),
 
             buildSeedRamp(
                 17, "Aulas Centro-Oeste", "Edificio Básicas", "(Derecha)",
                 0.318, 0.301, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Entrada hacia las sillas de estudio.",
+                "Acceso Edificio Básicas",
                 lengthMeters = 11.3
             ),
             buildSeedRamp(
                 18, "Aulas Centro-Oeste", "Edificio Básicas", "(Izquierda)",
                 0.267, 0.301, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Entrada hacia la cafetería",
+                "Acceso Edificio Básicas",
                 lengthMeters = 11.3
             ),
             buildSeedRamp(
                 19, "Aulas Centro-Oeste", "Edificio Básicas", "(Centro)",
                 0.289, 0.207, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa interna entre alas del edificio.",
+                "Acceso Edificio Básicas",
                 lengthMeters = 10.5
             ),
 
@@ -210,62 +210,62 @@ abstract class AppDatabase : RoomDatabase() {
             buildSeedRamp(
                 20, "Aulas Centro-Este", "Edificio Ingeniería", "(Centro)",
                 0.750, 0.532, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa centro-este hacia el andador de jardines.",
+                "Acceso Edificio Ingeniería",
                 lengthMeters = 7.0
             ),
             buildSeedRamp(
                 25, "Aulas Centro-Este", "Edificio Ingeniería", "(Izquierda)",
                 0.715, 0.617, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa hacia estacionamiento sur-oeste.",
+                "Acceso Estacionamiento Suroeste",
                 lengthMeters = 6.5
             ),
             buildSeedRamp(
                 26, "Aulas Centro-Este", "Edificio Ingeniería", "(Derecha)",
                 0.799, 0.617, RampOrientation.VERTICAL, RampStatus.BUENO,
-                "Rampa hacia estacionamiento sur-oeste.",
+                "Acceso Estacionamiento Sureste",
                 lengthMeters = 6.5
             ),
             // 21 - 24, 27 - 29: Edificio Largo Sureste (Calle Sur 187)
             buildSeedRamp(
                 21, "Aulas Este", "Edificio Laboratorios Pesados", "(Centro)",
                 0.866, 0.555, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Rampa de acceso superior hacia el andador interior sureste.",
+                "Acceso Edificio Laboratorios Pesados",
                 lengthMeters = 5.5
             ),
             buildSeedRamp(
                 22, "Aulas Este", "Edificio Laboratorios Pesados", "(Derecha)",
                 0.9368, 0.543, RampOrientation.HORIZONTAL, RampStatus.MODERADO,
-                "Rampa lateral derecha junto al edificio; presenta desgaste moderado.",
+                "Acceso Edificio Laboratorios Pesados",
                 lengthMeters = 1.8
             ),
             buildSeedRamp(
                 23, "Acceso Estacionamiento Sur-Este", "Edificio Laboratorios Pesados", "(Derecha)",
                 0.9420, 0.543, RampOrientation.HORIZONTAL, RampStatus.MODERADO,
-                "Rampa de incorporación en estacionamiento sur-este; presenta desgaste moderado.",
+                "Acceso Estacionamiento Sureste",
                 lengthMeters = 3.0
             ),
             buildSeedRamp(
                 24, "Acceso Estacionamiento Sur-Este", "Edificio aboratorios Pesados", "Costado Derecho (Derecha)",
                 0.945, 0.510, RampOrientation.HORIZONTAL, RampStatus.MALO,
-                "Rampa superior hacia estacionamiento sur-este; superficie deteriorada, requiere reparación.",
+                "Acceso Estacionamiento Sureste",
                 lengthMeters = 3.5
             ),
             buildSeedRamp(
                 27, "Aulas Este", "Edificio aboratorios Pesados", "(Centro)",
                 0.867, 0.733, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Rampa de acceso inferior hacia el andador interior sureste.",
+                "Acceso Edificio Laboratorios Pesados",
                 lengthMeters = 5.5
             ),
             buildSeedRamp(
                 28, "Aulas Este", "Edificio aboratorios Pesados", "(Izquierda)",
                 0.9371, 0.768, RampOrientation.HORIZONTAL, RampStatus.MALO,
-                "Rampa lateral izquierda junto al edificio; superficie deteriorada, requiere reparación.",
+                "Acceso Edificio Laboratorios Pesados",
                 lengthMeters = 1.4
             ),
             buildSeedRamp(
                 29, "Acceso Estacionamiento Sur-Este", "Edificio aboratorios Pesados", "(Izquierda)",
                 0.9420, 0.768, RampOrientation.HORIZONTAL, RampStatus.BUENO,
-                "Rampa de incorporación junto al cajón accesible en estacionamiento Sur 187.",
+                "Acceso Estacionamiento Sureste",
                 lengthMeters = 3.0
             )
         )
